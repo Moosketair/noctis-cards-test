@@ -917,7 +917,7 @@ function Me(i, e = !1) {
 class Nt extends M {
   static properties = {
     room: { state: !0 },
-    layout: { state: !0 }
+    measuredLayout: { state: !0 }
   };
   config;
   homeAssistant;
@@ -952,7 +952,7 @@ class Nt extends M {
         };
       })
     }, l = JSON.stringify(c);
-    l !== this.signature && (this.signature = l, this.layout = void 0, this.room = c);
+    l !== this.signature && (this.signature = l, this.measuredLayout = void 0, this.room = c);
   }
   getGridOptions() {
     return { columns: "full", rows: "auto", min_columns: 1, min_rows: 1 };
@@ -964,7 +964,7 @@ class Nt extends M {
     super.connectedCallback(), this.observeViewport();
   }
   disconnectedCallback() {
-    this.observer?.disconnect(), this.observer = void 0, this.viewportSize = void 0, this.layout = void 0, super.disconnectedCallback();
+    this.observer?.disconnect(), this.observer = void 0, this.viewportSize = void 0, this.measuredLayout = void 0, super.disconnectedCallback();
   }
   firstUpdated() {
     this.observeViewport();
@@ -992,10 +992,10 @@ class Nt extends M {
       // Round up conservatively; the probe uses the visible metric's font, gaps and padding.
       widths: c.map(() => o[r++].offsetWidth + 1)
     }));
-    this.layout = Ct(this.viewportSize, a, t, !!s, !!n);
+    this.measuredLayout = Ct(this.viewportSize, a, t, !!s, !!n);
   }
   render() {
-    const e = this.room, t = this.layout;
+    const e = this.room, t = this.measuredLayout;
     return Et("Noctis Room Card", p`
       <div class="measurements" aria-hidden="true">
         <div class="measure-strip">
