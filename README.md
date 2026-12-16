@@ -1,17 +1,22 @@
 # Noctis Cards — EXPERIMENTAL / TEST ONLY
 
-Carte de démonstration **Noctis Room Card** pour une instance de test dédiée Home Assistant 2026.12.x, à partir de 2026.12.2. Les données affichées sont fictives. La carte ne commande aucun équipement.
+**Noctis Room Card — lot 01.B.** Carte Lovelace en lecture seule : température, humidité, présence et ouverture des portes et fenêtres. Les données proviennent des entités Home Assistant. La carte n’envoie aucune commande domotique.
 
-## Installation de test
+## Installation expérimentale
 
-1. Utiliser uniquement une instance dédiée autorisée, avec les ressources Lovelace en mode stockage. Ne pas utiliser une instance hébergeant un tableau de production : le Marketplace inscrit le module comme ressource commune à l’instance.
-2. Dans **Paramètres → Marketplace → Ajouter depuis un lien**, connecter GitHub si demandé et saisir `https://github.com/Moosketair/noctis-cards-test`. Choisir **Tableau de bord / Dashboard** (`plugin`) si le type est demandé. Ouvrir la fiche et choisir **Installer**. Le paquet vient de la branche `main`, sans release.
-3. Vérifier la présence d’une seule ressource de type **module** à `/local/community/noctis-cards-test/noctis-cards.js?v=…`. Ne pas ajouter la ressource à la main. Recharger le navigateur, créer un tableau de test distinct et ajouter **Noctis Room Card** depuis le sélecteur. Son type Lovelace est `custom:noctis-room-card`.
+Paquet destiné à être publié à la racine d’un dépôt **Dashboard** (`plugin`) de test, après validation du pilote. La cible de recette reste Home Assistant **2026.12.2 ou ultérieur**, sur une instance dédiée avec ressources Lovelace stockées.
 
-## Retrait
+- **Marketplace** : après publication autorisée des quatre fichiers, ajouter le lien du dépôt dans **Paramètres → Marketplace → Ajouter depuis un lien** et choisir **Tableau de bord**, puis **Installer**. Si le dépôt de test est déjà installé, appliquer sa mise à jour normale dans **Paramètres → Mises à jour**.
+- **HACS** : ajouter le dépôt comme dépôt personnalisé de type **Dashboard**, puis le télécharger depuis sa fiche. La compatibilité avec des versions antérieures de Home Assistant n’est pas qualifiée.
 
-Supprimer le tableau créé pour ce test, **désinstaller** Noctis Cards depuis sa fiche Marketplace, puis retirer le lien dans **Ajouter depuis un lien**. Recharger et vérifier que la ressource et la carte ont disparu. Ne retirer ni tableau, ni ressource, ni dépôt préexistants.
+Ouvrir un nouveau document Lovelace et vérifier la ressource `module` unique : `/local/community/<dépôt>/noctis-cards.js?v=…` sur Marketplace, ou `/hacsfiles/<dépôt>/noctis-cards.js?hacstag=…` avec HACS. Ajouter **Noctis Room Card** depuis le sélecteur. Le type YAML reste `custom:noctis-room-card`.
 
-## Licences
+## Configuration et retrait
 
-Cette distribution est réservée au test et ne place pas le code Noctis sous licence libre. La notice BSD-3-Clause de Lit figure dans [LIT-LICENSE.txt](LIT-LICENSE.txt) et dans le module JavaScript autonome.
+Sélectionner une zone pour détecter les capteurs, ou choisir les entités manuellement dans l’éditeur. Pour chaque information, régler la visibilité, le texte et l’icône, le mode de rendu et l’icône personnalisée. Les réglages de dimensions restent dans Lovelace. Les cartes de démonstration existantes conservent leurs options ; la température, l’humidité et la présence affichent désormais des valeurs réelles ou l’état « Indisponible ».
+
+Pour une installation dédiée à cette recette, supprimer le tableau de test puis désinstaller le paquet depuis sa fiche et retirer son lien. Après rechargement, vérifier la disparition de la ressource et de la carte. Pour une mise à jour d’un dépôt de test préexistant, suivre le retour de version autorisé plutôt qu’une désinstallation.
+
+## Licence
+
+Distribution de test. La notice BSD-3-Clause de Lit figure dans [LIT-LICENSE.txt](LIT-LICENSE.txt) et dans le module JavaScript autonome.
