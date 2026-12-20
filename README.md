@@ -1,12 +1,9 @@
-# Noctis Room · 01.D.R7.4 — candidat expérimental
+# Noctis Room · 01.D.R7.5 — candidat expérimental
 
-Type `custom:noctis-room-card`. Conserver le module de `dist/` et les 46 WebP côte à côte. Licence Lit : [LIT-LICENSE.txt](LIT-LICENSE.txt).
+Type Lovelace : `custom:noctis-room-card`. Conserver `dist/noctis-cards.js` avec les 46 WebP Cozy du même dossier. [Licence Lit](LIT-LICENSE.txt).
 
-1. **Général** : choisir la zone, le titre et l’icône.
-2. **Apparence** : choisir Standard ou Immersif. La couleur de l’icône se règle séparément de l’illumination.
-3. **Informations** : cocher chaque information et déplacer les lignes avec les flèches. En cas d’ambiguïté, choisir les sources, notamment la température ambiante. « Suivre la zone » reprend la détection. Les sources atypiques sont accessibles en mode avancé.
-4. **Commandes** : vérifier les équipements et les appuis avant essai. Les modes indiquent la sélection du thermostat, pas le fonctionnement du compresseur.
+Dans **Informations → Ouvertures**, ajouter les contacts et choisir le type, l’affichage et l’ordre de chaque ouverture. L’option **Uniquement si ouverte** libère la place dès qu’une fermeture est confirmée. Un état incertain garde un symbole distinct. Pour utiliser un contact non classé, activer les entités atypiques.
 
-Dans le bandeau, `21,5°` signifie `21,5 °C` ; Fahrenheit garde la lettre F. Le libellé accessible et les détails donnent l’unité complète. Pour la hauteur automatique, choisir Auto dans Sections.
+Les groupes Portes et Fenêtres existants gardent leurs réglages. Ils sont visibles sous **Groupes hérités** ; **Séparer** est une action volontaire qui transforme un groupe de sources manuelles en indicateurs individuels.
 
-Les réglages YAML historiques restent interprétés. Ne réenregistrer une sélection automatique ambiguë qu’après vérification. Pour revenir à R7.3, restaurer conjointement la configuration et la distribution antérieures.
+Lorsque le menu est actif, il affiche toujours « … ». Les messages de commande restent consultables dans la fiche de l’équipement. Lorsque le menu est masqué, ouvrir les réglages par le raccourci de l’équipement, ou par le bouton texte proposé si aucun raccourci ne donne accès aux commandes.
