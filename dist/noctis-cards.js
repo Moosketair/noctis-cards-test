@@ -1001,31 +1001,21 @@ const xo = ve`
   }
 
   .window:is([data-state="ready"], [data-state="unavailable"]) { visibility: hidden; }
-  .window[data-state="wash"] .drum { animation: laundry-wash 2.8s ease-in-out infinite alternate; }
-  .window[data-state="rinse"] .drum { animation: laundry-rinse 1.65s ease-in-out infinite alternate; filter: brightness(1.13) saturate(.62); }
+  .window[data-state="wash"] .drum { animation: laundry-wash 1.7s ease-in-out infinite alternate; }
+  .window[data-state="rinse"] .drum { animation: laundry-rinse 1.2s ease-in-out infinite alternate; filter: brightness(1.13) saturate(.62); }
   .window[data-state="rinse"]::after { background: linear-gradient(168deg, #d6f1fc50, transparent 45%, #68b7d44f 90%); }
-  .window[data-state="spin"] .drum { animation: laundry-spin .72s linear infinite; }
-  .window[data-state="dry"] .drum { animation: laundry-tumble 2.8s ease-in-out infinite; }
-  .window:where(.dryer)[data-state="dry"] .drum { animation: laundry-dry 10s linear infinite; }
-  .window[data-state="running"] .drum { animation: laundry-spin 7s linear infinite; }
+  .window[data-state="spin"] .drum { animation: laundry-spin 1.7s linear infinite; }
+  .window[data-state="dry"] .drum,
+  .window:where(.dryer)[data-state="running"] .drum { animation: laundry-dry 5s linear infinite; }
+  .window:where(.washer)[data-state="running"] .drum { animation: laundry-rock 2.4s ease-in-out infinite alternate; }
   .window:is([data-state="unload"], [data-state="finished"]) .drum { transform: rotate(12deg); filter: brightness(.84) saturate(.52); }
   .window[data-state="paused"] .drum { filter: brightness(.85); }
 
   @keyframes laundry-wash { from { transform: rotate(-37deg); } to { transform: rotate(43deg); } }
-  @keyframes laundry-rinse {
-    0%, 18% { transform: rotate(14deg) scale(1.05); }
-    34% { transform: rotate(-14deg) scale(1.08); }
-    50%, 70% { transform: rotate(5deg) scale(1.09); }
-    100% { transform: rotate(-23deg) scale(1.11); }
-  }
+  @keyframes laundry-rinse { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+  @keyframes laundry-rock { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
   @keyframes laundry-spin { from { transform: scale(1.14) rotate(0); } to { transform: scale(1.14) rotate(360deg); } }
   @keyframes laundry-dry { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-  @keyframes laundry-tumble {
-    0% { transform: rotate(0); }
-    44% { transform: rotate(145deg); }
-    62%, 75% { transform: rotate(216deg); }
-    100% { transform: rotate(360deg); }
-  }
 
   .band {
     position: relative;
@@ -1121,6 +1111,10 @@ const xo = ve`
   .remaining {
     font-size: 17px;
     font-weight: 700;
+    color: var(--noctis-text);
+  }
+  .time-value {
+    font-weight: 600;
     color: var(--noctis-text);
   }
   .band :is([data-state="wash"], .washer[data-state="running"]) .phase { color: var(--noctis-laundry-wash); }
@@ -1528,7 +1522,7 @@ class Io extends Me {
                   <p class="timing completion" data-visible>
                     <span class="elapsed">Depuis ${on(u)}</span>
                     <time datetime=${new Date(l).toISOString()}
-                      title=${`Terminé le ${m.date} à ${m.time}`}>Terminé à ${m.time}</time>
+                      title=${`Terminé le ${m.date} à ${m.time}`}>Terminé à <span class="time-value">${m.time}</span></time>
                   </p>
                 ` : p`
                 <p class="timing" ?data-visible=${d !== void 0 || h !== void 0}>
@@ -1538,7 +1532,7 @@ class Io extends Me {
                   ${e || d === void 0 || !h ? g : p`<span aria-hidden="true">·</span>`}
                   <span class="end-slot" ?hidden=${!e && !h}>${c === void 0 || !h ? g : p`
                     <time class="estimated-end" datetime=${new Date(c).toISOString()}
-                      title=${`Fin le ${h.date} à ${h.time}`}>Fin ${h.time}</time>
+                      title=${`Fin le ${h.date} à ${h.time}`}>Fin <span class="time-value">${h.time}</span></time>
                   `}</span>
                 </p>
                 `}
