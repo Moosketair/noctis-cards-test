@@ -915,7 +915,7 @@ const Qs = ye`
     min-width: 0;
     min-height: 0;
     gap: 5px;
-    padding: 7px 9px;
+    padding: 5px 9px;
   }
   .band[data-pictures] section {
     grid-template: "name name" max-content "picture info" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.05fr);
@@ -924,7 +924,6 @@ const Qs = ye`
   .band[data-pictures][data-position="below"] section {
     grid-template: "name" max-content "picture" minmax(0, 1fr) "info" max-content / minmax(0, 1fr);
     gap: 4px;
-    padding-block: 5px;
   }
   .machine-name {
     grid-area: name;
@@ -952,7 +951,7 @@ const Qs = ye`
     text-align: center;
   }
   .band[data-pictures] .info { align-self: center; text-align: start; }
-  .band[data-position="below"] .info { text-align: center; padding-block: 4px; }
+  .band[data-pictures][data-position="below"] .info { text-align: center; padding-block: 4px; }
   .reading { margin: 0; font-size: 15px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .remaining {
     margin: 2px 0 0;
